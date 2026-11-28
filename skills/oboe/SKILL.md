@@ -71,17 +71,33 @@ Cofre que guarda as contas do usuário e expõe, para esta sessão, as tools dos
 
 ## Code Mode (experimental)
 - O usuário pode ligar o Code Mode por agente, nos detalhes do agente (desligado por padrão). Ligado, a lista traz as tools de contexto e `oboe_code_search`, `oboe_code_execute` e `oboe_call_tool`; as tools dos apps não são listadas, mas continuam valendo, com o mesmo acesso, política e auditoria, chamadas de dentro do código. Leia a skill `code-mode` (`skill://oboe/code-mode/SKILL.md`) antes de usar.
-- Tool que exige confirmação não executa dentro do código: volta `ConfirmationRequired` e você usa `oboe_call_tool` depois que o usuário confirmar. Desligado, tudo volta ao normal na próxima listagem.
+- Tool que requer aprovação não executa dentro do código sem token: a Promise rejeita com `ApprovalRequired`. Peça a aprovação com `oboe_request_approval` (também listada com o Code Mode ligado) e use o token em `approvals` de `oboe_code_execute` ou em `oboe_call_tool`. Desligado, tudo volta ao normal na próxima listagem.
 
 ## Permissões
 
 A organização e cada pessoa definem, por app, conta e ferramenta, um de três níveis. Vale sempre o mais restritivo.
 
 - **Sempre permitir:** a chamada segue direto. É o padrão das ferramentas somente leitura.
-- **Requer aprovação:** é o padrão das ferramentas de gravação e exclusão (e das que não declaram anotação). A ferramenta aparece com a linha `Permissão: requer aprovação` na descrição. Nesta versão o Oboé recusa a chamada com `approval_required` e não executa nada: avise o usuário em vez de tentar de novo, trocar os argumentos ou dividir a ação.
+- **Requer aprovação:** é o padrão das ferramentas de gravação e exclusão (e das que não declaram anotação). A ferramenta aparece com a linha `Permissão: requer aprovação` na descrição e com o argumento `oboe_approval_token`. Sem token válido o Oboé responde `approval_required` e não executa nada. Veja "Permissões e aprovação" abaixo.
 - **Bloqueado:** a ferramenta não aparece na lista. Chamar pelo nome devolve `tool_blocked`, com o motivo e quem definiu. Não insista nem procure outro caminho para a mesma ação; peça ao usuário que mude a regra no Oboé.
 
 No Code Mode, cada item de `api.tools` traz `permission` (`allow` ou `require_approval`); `needsConfirmation` continua como alias de `permission === "require_approval"`. Uma ferramenta Bloqueada não aparece em `oboe_code_search` e rejeita com `ToolBlocked` em `oboe_code_execute` e em `oboe_call_tool`, sem chamar o app.
+
+## Permissões e aprovação
+
+Para uma ferramenta em **Requer aprovação**, a ordem é sempre esta:
+
+1. Chame `oboe_request_approval` com `tool` (o nome exato), `arguments` (os argumentos exatos que você vai usar) e `reason` (uma frase curta: por que fazer isso). Ela só existe quando a sessão tem alguma ferramenta nesse nível, também no Code Mode.
+2. O Oboé pergunta ao usuário (sim/não) pelo cliente, quando ele aceita elicitation. Se a resposta for `needs_user_confirmation`, o cliente não aceita: pergunte você, com a ferramenta de pergunta do cliente (Claude Code: `AskUserQuestion`; Codex: `request_user_input`; Hermes: `clarify`; nos outros, a pergunta nativa dele), mostrando o resumo (app, conta, workspace, ferramenta, argumentos e motivo). Com a resposta, chame `oboe_request_approval` de novo com `user_confirmed: true` e `user_answer` (a resposta literal do usuário). Nunca presuma a resposta nem marque `user_confirmed` sem ter perguntado.
+3. Aprovado, vem `approval_token`. Repita a chamada da ferramenta com ele em `oboe_approval_token` (ou em `_meta["oboe/approval_token"]`). O token vale cerca de 1 minuto, serve **uma vez** e só para a mesma sessão, ferramenta, conta e os **mesmos argumentos**. O Oboé o remove antes de falar com o app.
+
+Regras:
+- **Um pedido por ação.** Vários itens de uma vez só em `calls` (até 5), numa única pergunta, com um token por item.
+- Nunca tente burlar: repetir sem token, trocar os argumentos depois de aprovado, reaproveitar um token ou dividir a ação em partes para fugir da pergunta.
+- Explique o motivo em uma frase, sem esconder o que a ação faz.
+- Se o usuário negar (`denied`) ou a pergunta expirar (`expired`), pare. Só peça de novo com uma nova instrução dele.
+- `user_confirmed` sozinho nunca executa nada: só o token executa.
+- No Code Mode, `ApprovalRequired` não executou nada. Peça a aprovação e rode **só a parte que faltou** com `approvals`, ou use `oboe_call_tool` com o token para uma ação só. Veja a skill `code-mode`.
 
 Quando o usuário mudar uma regra, o Oboé avisa com `notifications/tools/list_changed`: liste as ferramentas de novo.
 
