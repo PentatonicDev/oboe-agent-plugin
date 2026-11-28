@@ -63,6 +63,18 @@ Cofre que guarda as contas do usuário e expõe, para esta sessão, as tools dos
 - O usuário pode ligar o Code Mode por agente, nos detalhes do agente (desligado por padrão). Ligado, a lista traz as tools de contexto e `oboe_code_search`, `oboe_code_execute` e `oboe_call_tool`; as tools dos apps não são listadas, mas continuam valendo, com o mesmo acesso, política e auditoria, chamadas de dentro do código. Leia a skill `code-mode` (`skill://oboe/code-mode/SKILL.md`) antes de usar.
 - Tool que exige confirmação não executa dentro do código: volta `ConfirmationRequired` e você usa `oboe_call_tool` depois que o usuário confirmar. Desligado, tudo volta ao normal na próxima listagem.
 
+## Permissões
+
+A organização e cada pessoa definem, por app, conta e ferramenta, um de três níveis. Vale sempre o mais restritivo.
+
+- **Sempre permitir:** a chamada segue direto. É o padrão das ferramentas somente leitura.
+- **Requer aprovação:** é o padrão das ferramentas de gravação e exclusão (e das que não declaram anotação). A ferramenta aparece com a linha `Permissão: requer aprovação` na descrição. Nesta versão o Oboé recusa a chamada com `approval_required` e não executa nada: avise o usuário em vez de tentar de novo, trocar os argumentos ou dividir a ação.
+- **Bloqueado:** a ferramenta não aparece na lista. Chamar pelo nome devolve `tool_blocked`, com o motivo e quem definiu. Não insista nem procure outro caminho para a mesma ação; peça ao usuário que mude a regra no Oboé.
+
+No Code Mode, cada item de `api.tools` traz `permission` (`allow` ou `require_approval`); `needsConfirmation` continua como alias de `permission === "require_approval"`. Uma ferramenta Bloqueada não aparece em `oboe_code_search` e rejeita com `ToolBlocked` em `oboe_code_execute` e em `oboe_call_tool`, sem chamar o app.
+
+Quando o usuário mudar uma regra, o Oboé avisa com `notifications/tools/list_changed`: liste as ferramentas de novo.
+
 ## Erros e ações que o agente não faz
 - `Ferramenta indisponível para esta sessão.`: a tool não foi liberada ou a lista mudou. Liste as tools de novo (`tools/list`) e chame `oboe_list_accounts`.
 - `Acesso negado a esta conta.`: o usuário revogou. Peça para liberar em Agentes e acessos.
