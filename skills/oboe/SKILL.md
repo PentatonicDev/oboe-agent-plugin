@@ -69,6 +69,9 @@ Cofre que guarda as contas do usuário e expõe, para esta sessão, as tools dos
 ## Memória
 - Se a sessão tem camadas de memória, aparecem as tools `memory_layers`, `memory_recall`, `memory_read`, `memory_list`, `memory_remember`, `memory_update`, `memory_maintenance` e, conforme o provedor da camada, `memory_link`, `memory_supersede`, `memory_forget` e `memory_share`, mais a skill `memoria` (leia-a antes de usar). Sem camada legível, nada disso aparece. Essas são as únicas tools de memória: a conta do provedor (por exemplo o Obsidian) nunca aparece como conta com tools, e o agente não fala com o provedor por fora do Oboé.
 
+## Apps com workspace próprio (Graphify)
+- Em apps cujo servidor liga um workspace à sessão (hoje o Graphify), o Oboé guarda a escolha **por conexão de agente e por conta**, e não a deixa vazar entre agentes nem contas. A tool de escolha do app altera estado, recusa o pedido de tornar a escolha padrão da conta e só vale para a versão atual da conta. Sem escolha, as demais tools do app respondem que falta escolher o workspace, sem chamar o app. Veja a skill do app.
+
 ## Code Mode (experimental)
 - O usuário pode ligar o Code Mode por agente, nos detalhes do agente (desligado por padrão). Ligado, a lista traz as tools de contexto e `oboe_code_search`, `oboe_code_execute` e `oboe_call_tool`; as tools dos apps não são listadas, mas continuam valendo, com o mesmo acesso, política e auditoria, chamadas de dentro do código. Leia a skill `code-mode` (`skill://oboe/code-mode/SKILL.md`) antes de usar.
 - Tool que requer aprovação não executa dentro do código sem token: a Promise rejeita com `ApprovalRequired`. Peça a aprovação com `oboe_request_approval` (também listada com o Code Mode ligado) e use o token em `approvals` de `oboe_code_execute` ou em `oboe_call_tool`. Desligado, tudo volta ao normal na próxima listagem.
