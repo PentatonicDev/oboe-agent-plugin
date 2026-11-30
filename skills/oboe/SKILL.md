@@ -86,7 +86,11 @@ Cofre que guarda as contas do usuário e expõe, para esta sessão, as tools dos
 
 ## Permissões
 
-A organização e cada pessoa definem, por app, conta e ferramenta, um de três níveis. Vale sempre o mais restritivo.
+A organização e cada pessoa definem, por app, conta e ferramenta, um de três níveis. Uma regra também pode atingir uma conexão específica de agente (sessão autenticada) ou um cliente OAuth registrado (client_id autenticado), dentro do workspace e dos escopos autorizados. Vale sempre o mais restritivo: **Bloqueado > Requer aprovação > Sempre permitir**; uma regra local não libera o que outra bloqueia ou exige aprovar.
+
+A identidade de segurança é o identificador autenticado, não `clientInfo.name`, user-agent ou nome editável: renomear não remove regra e um cliente desconhecido não herda regras por ter nome parecido. Reconectar criando outra sessão cria outra identidade de conexão; não trate a regra de uma sessão como identidade persistente do agente. Membros só podem restringir o próprio acesso; owner/admin atuam apenas nos escopos autorizados. Regras por cliente não expõem sessões pessoais de outros membros. Nenhuma regra amplia os acessos já concedidos, nem altera o isolamento de contas pessoais e compartilhadas.
+
+As restrições valem na listagem e na chamada MCP (`tools/list`, `tools/call`), em `oboe_call_tool`, na busca e execução do Code Mode, nas tools internas expostas (inclusive memória, quando aplicável), nas aprovações e nas retomadas de pedidos de informação do app. Não use outro caminho para contorná-las.
 
 - **Sempre permitir:** a chamada segue direto. É o padrão das ferramentas somente leitura.
 - **Requer aprovação:** é o padrão das ferramentas de gravação e exclusão (e das que não declaram anotação). A ferramenta aparece com a linha `Permissão: requer aprovação` na descrição e com o argumento `oboe_approval_token`. Sem token válido o Oboé responde `approval_required` e não executa nada. Veja "Permissões e aprovação" abaixo.
@@ -107,7 +111,7 @@ Regras:
 - Nunca tente burlar: repetir sem token, trocar os argumentos depois de aprovado, reaproveitar um token ou dividir a ação em partes para fugir da pergunta.
 - Explique o motivo em uma frase, sem esconder o que a ação faz.
 - Se o usuário negar (`denied`) ou a pergunta expirar (`expired`), pare. Só peça de novo com uma nova instrução dele.
-- `user_confirmed` sozinho nunca executa nada: só o token executa.
+- `user_confirmed` sozinho nunca executa nada: só o token executa. Ao consumir o token e retomar a chamada, a permissão vigente é reavaliada; um endurecimento pode invalidar a aprovação anterior. Revogar ou excluir a sessão invalida seus tokens e permissões associados.
 - No Code Mode, `ApprovalRequired` não executou nada. Peça a aprovação e rode **só a parte que faltou** com `approvals`, ou use `oboe_call_tool` com o token para uma ação só. Veja a skill `code-mode`.
 
 Quando o usuário mudar uma regra, o Oboé avisa com `notifications/tools/list_changed`: liste as ferramentas de novo.
