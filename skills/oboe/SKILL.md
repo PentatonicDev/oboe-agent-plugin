@@ -11,6 +11,7 @@ Cofre que guarda as contas do usuário e expõe, para esta sessão, as tools dos
 
 ## Descobrir o que existe
 - `oboe_list_accounts`: só leitura. Devolve workspace, app (com o host, nos apps fora do catálogo), conta e o prefixo das tools de cada conta liberada. Comece por aqui quando o usuário disser "a conta X do workspace Y".
+- Se as tools do Oboé não carregarem ou vierem vazias, não conclua que o app não existe: a lista de um app lento chega depois (`notifications/tools/list_changed`). Use `oboe_list_accounts` (conta com `status: "tools_loading"` está liberada, só sem lista ainda) e `oboe_search_tools`, ou peça ao usuário para reconectar.
 - Nomes de tools: `<app>_<conta>_<tool>`. Com mais de um workspace que entrega itens (contas ou skills publicadas): `<workspace>_<app>_<conta>_<tool>`.
 - A descrição de cada tool começa com `[app · conta · workspace]`; nos apps fora do catálogo o app vem seguido do host (`[app · mcp.exemplo.com · conta · workspace]`). Use para confirmar a conta antes de agir e para distinguir servidores diferentes.
 - `oboe_search_tools`: só leitura. Recebe `use_case` (a tarefa em linguagem natural) e devolve `primary_tools`, `related_tools` e, quando existe playbook, `plan_steps`, `pitfalls` e `difficulty`. Chame antes de qualquer tarefa que use mais de uma tool. A busca é por palavras, sem IA, e só considera tools que a sessão pode usar.
