@@ -3,7 +3,7 @@
   "mcpServers": {
     "oboe": {
       "type": "streamable-http",
-      "url": "https://oboe.altn.gsouza.net/mcp"
+      "url": "https://oboe.gsouza.net/mcp"
     }
   }
 }

@@ -4,7 +4,10 @@
   "description": "Oboé: servidor MCP e skill oboe para o Gemini CLI.",
   "mcpServers": {
     "oboe": {
-      "httpUrl": "https://oboe.altn.gsouza.net/mcp"
+      "httpUrl": "${OBOE_URL:-https://oboe.gsouza.net}/mcp"
     }
-  }
+  },
+  "settings": [
+    { "name": "Endereço do Oboé", "description": "Endereço do seu Oboé (sem /mcp)", "envVar": "OBOE_URL" }
+  ]
 }

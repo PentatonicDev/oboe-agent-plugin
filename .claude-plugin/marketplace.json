@@ -1,7 +1,7 @@
 {
   "name": "oboe",
   "description": "Plugin do Oboé para o Claude Code",
-  "owner": { "name": "Pentatonic", "url": "https://oboe.altn.gsouza.net" },
+  "owner": { "name": "Pentatonic", "url": "https://oboe.gsouza.net" },
   "plugins": [
     {
       "name": "oboe",

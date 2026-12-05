@@ -3,8 +3,8 @@
   "name": "oboe",
   "version": "0.1.0",
   "description": "Oboé: conecte suas contas de apps ao agente por um único servidor MCP, com a skill que ensina a usá-lo. / Connect your app accounts to your agent through one MCP server, plus the skill that teaches how to use it.",
-  "author": { "name": "Pentatonic", "url": "https://oboe.altn.gsouza.net" },
-  "homepage": "https://oboe.altn.gsouza.net",
+  "author": { "name": "Pentatonic", "url": "https://oboe.gsouza.net" },
+  "homepage": "https://oboe.gsouza.net",
   "repository": "https://github.com/PentatonicDev/oboe-agent-plugin",
   "license": "Proprietary",
   "keywords": ["oboe", "mcp", "oauth", "apps"]
