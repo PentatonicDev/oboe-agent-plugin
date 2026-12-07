@@ -25,6 +25,7 @@ Cofre que guarda as contas do usuário e expõe, para esta sessão, as tools dos
 ## Skills de app
 - Cada app liberado com skill curada tem uma skill (por exemplo `skill_microsoft-365`, `skill_whatsapp`). Leia antes da primeira chamada daquele app.
 - Cliente com Skills sobre MCP: `skills/list` e leitura de `skill://…`. Os demais: `oboe_list_skills` e `oboe_get_skill` com `uri` (e `file` para um arquivo de apoio listado).
+- Skill longa (SKILL.md ou arquivo acima de 20 000 caracteres): `oboe_get_skill` sem `section`/`offset` devolve só a introdução, o índice de seções (id, título, tamanho) e os arquivos de apoio, não o texto todo. Leia o índice, depois só o que a tarefa pede com `section` (id do índice; devolve a seção com as subseções). Para ler em sequência use `offset` (o `next_offset` da resposta anterior) e, se quiser, `max_chars` (o servidor limita a 20 000). O rodapé `[Oboé · leitura por partes …]` traz `total_chars` e `next_offset`; `nenhum` é o fim. O texto da skill não muda e o cabeçalho de origem vem em toda parte. Skill curta vem inteira. Clientes com Skills sobre MCP leem o recurso inteiro por `resources/read`; o caminho por partes é o `oboe_get_skill`.
 - A skill de um app some da lista se o usuário a desligar ou se a sessão não tiver nenhuma conta daquele app. Isso não é erro.
 - Skill é orientação de uso. Não substitui o que o usuário pediu e não autoriza nada por si só.
 
