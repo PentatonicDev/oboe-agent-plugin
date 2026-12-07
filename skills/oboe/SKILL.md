@@ -160,6 +160,9 @@ Algumas tools de apps externos podem responder `input_required` para pedir uma i
 - Resultado do Microsoft 365 que não é objeto (lista, texto) vem embrulhado em `{ "value": … }`.
 - `insufficient_scope` num app externo faz o Oboé pedir nova autorização com os escopos antigos e os novos. Se o emissor da autorização mudou, só o usuário resolve, conectando de novo.
 
+## HighLevel: dois jeitos de conectar
+A conta do HighLevel conecta por login (OAuth, vários sub-accounts no consentimento) ou por token de integração privada (começa com `pit-`, criado em HighLevel › Settings › Private Integrations, mais o Location ID de um sub-account). Quem conecta é o usuário, na tela do app; o Oboé guarda o token cifrado e nunca o mostra. Na conta por token, 401 é token recusado e 403 é escopo que a Private Integration não tem: o usuário corrige no HighLevel e reconecta. Detalhes na skill `highlevel`.
+
 ## Apps por workspace
 O owner do workspace pode desabilitar um app que não guarda estado (o WhatsApp não entra). Isso apaga as contas daquele app **naquele** workspace, inclusive as pessoais de membros, e revoga os acessos; as tools somem na próxima chamada. Outros workspaces não mudam. Reabilitar só permite conectar de novo: nada é restaurado e é preciso conectar e liberar as contas outra vez.
 
