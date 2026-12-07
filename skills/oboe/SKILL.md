@@ -147,6 +147,7 @@ Quando o usuário mudar uma regra, o Oboé avisa com `notifications/tools/list_c
 - `Ferramenta indisponível para esta sessão.`: a tool não foi liberada ou a lista mudou. Liste as tools de novo (`tools/list`) e chame `oboe_list_accounts`.
 - `Acesso negado a esta conta.`: o usuário revogou. Peça para liberar em Agentes e acessos.
 - `A conta precisa ser reautenticada no Oboé.`: peça ao usuário para reconectar a conta na tela do app. O agente não tenta contornar.
+- App ou MCP com Rota pelo Conector (rede interna): `Conector desligado: <computador> está offline…`, `Conector pausado: …`, `Recurso pausado no <computador>: <host:porta>.`, `Recurso removido no <computador>. Conecte <conta> de novo no Oboé.` e `Recusado pelo Conector: <host:porta> não foi permitido neste computador.` dizem o motivo exato. Não tente de novo em laço: avise o usuário (ligar ou retomar o computador, ou conectar a conta de novo). O agente não escolhe outro endereço. O login (OAuth) pelo Conector só funciona quando o servidor de autorização está no mesmo host:porta do servidor MCP; um IdP interno em outro endereço dá `Recusado pelo Conector`, e nesse caso a conta usa chave de API.
 - `O app não respondeu como esperado. Tente de novo.`: tente mais uma vez. Se repetir, diga ao usuário.
 - Microsoft 365 com permissão faltando (403, "consentimento de administrador"): o usuário reconecta a conta no Oboé para ampliar permissões; escopos de administrador dependem do admin do tenant.
 - `O workspace exige 2FA…`: a ação é do usuário, na web.
