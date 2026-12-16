@@ -147,6 +147,10 @@ Regras:
 
 Quando o usuário mudar uma regra, o Oboé avisa com `notifications/tools/list_changed`: liste as ferramentas de novo.
 
+## Administração do Oboé
+
+Se a lista traz ferramentas `oboe_admin_*`, a pessoa ligou a administração para este agente: leia a skill `oboe-admin` (`skill://oboe/oboe-admin/SKILL.md`). Sem elas, o que for de administrar (skills, políticas, apps, contas, permissões) é feito pela pessoa na tela.
+
 ## Erros e ações que o agente não faz
 - `Ferramenta indisponível para esta sessão.`: a tool não foi liberada ou a lista mudou. Liste as tools de novo (`tools/list`) e chame `oboe_list_accounts`.
 - `Acesso negado a esta conta.`: o usuário revogou. Peça para liberar em Agentes e acessos.
